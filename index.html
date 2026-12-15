@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HobbyHoppa – PM Case Study</title>
+<meta name="claude:search" content="One-Pager-Case-Study zu HobbyHoppa, einer gemeinnützigen Plattform zum Verschenken und Finden von Hobby-Material. Erzählt Research, drei datengestützte Wendepunkte, Personas, Prototyp, Usability-Test und Learnings. Helles Bauhaus-Layout mit Coral- und Periwinkle-Akzenten, Balkendiagramm und Wireframes, ähnlich einem UX- oder Produkt-Portfolio.">
+<meta name="description" content="Product-Management-Case-Study zu HobbyHoppa: vom Ausmisten zum Ausprobieren. Research, Wendepunkte, Prototyp, Usability-Test und Learnings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Outfit:wght@500;600;700;800&display=swap">
+<style>
+/* VOICE: ruhig, sachlich, recruiter-tauglich · IDEA: Soft-Bauhaus-Plakat · PICTURE: Hero-Poster mit Pinseln vor Coral-Kreis
+   COLOUR: Paper #F7F3EB, Sand #ECE6DA, Ink #030303, Coral #D4603A, Periwinkle #8B9FE8 · TYPE: Outfit + DM Sans
+   LAYOUT: Bänder volle Breite, Inhalt max. 1200px, ab 700px gestapelt */
+:root{--edge:max(20px,min(5%,96px));--bleed:max(48px,calc((100vw - 1200px)/2 + 48px));color-scheme:light;--paper:#F7F3EB;--sand:#ECE6DA;--ink:#030303;--coral:#D4603A;--peri:#8B9FE8;--muted:#4D4842;--grey:#9C9488}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,sans-serif;font-weight:700;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:var(--ink)}a:hover{color:var(--coral)}
+a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+img{display:block;max-width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1200px;margin:0 auto;padding:96px 48px 112px}
+.sand{background:var(--sand)}
+.label{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.4}
+.small{font-size:14px;line-height:1.5;color:var(--muted)}
+.lead{max-width:760px}
+.illu{flex:none;margin-left:auto;width:var(--wm);height:auto;pointer-events:none}
+@media(min-width:1180px){.illu{position:absolute;right:48px;top:var(--t);width:var(--w);margin:0}}
+@media(max-width:700px){:root{--bleed:20px}.wrap{padding:56px 20px 64px}body{font-size:17px}}
+.banner{position:relative;width:100%;max-width:1920px;margin:0 auto;aspect-ratio:1920/800;container-type:inline-size;overflow:hidden;background:var(--paper);font-family:Outfit,sans-serif;color:var(--ink)}
+.banner{box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax)}
+.banner>*{position:absolute;margin:0}.banner img{position:absolute}
+.b-art{right:0;top:0;width:33.3333cqw;height:100%;container-type:inline-size;overflow:hidden}
+.b-kick{left:6.25cqw;top:11.7708cqw;font-family:'DM Sans',sans-serif;font-weight:700;font-size:max(12px,.9375cqw);letter-spacing:.08em;text-transform:uppercase}
+.b-title{left:6.0417cqw;top:15.4167cqw;font-weight:800;font-size:7.8125cqw;line-height:.9;letter-spacing:-.01em;white-space:nowrap}
+.b-sub{left:6.25cqw;top:23.5417cqw;font-weight:500;font-size:max(13px,2.5cqw);line-height:1;white-space:nowrap}
+.b-meta{left:6.25cqw;bottom:3.75cqw;font-family:'DM Sans',sans-serif;font-weight:700;font-size:max(12px,.9375cqw);line-height:1.35;white-space:nowrap}
+@media(max-width:700px){.b-kick,.b-meta{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid rgba(3,3,3,.15)}
+.top nav{max-width:1920px;margin:0 auto;padding:12px var(--edge);display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;font-family:Outfit,sans-serif;font-weight:700;font-size:22px;text-decoration:none}
+.hh-icon{position:relative;flex:none;width:32px;height:32px}
+.hh-icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;animation:hh-step 3.6s ease-out infinite both}
+.hh-icon img:last-child{opacity:1}
+.hh-icon img:nth-child(2){animation-delay:.6s}.hh-icon img:nth-child(3){animation-delay:1.2s}.hh-icon img:nth-child(4){animation-delay:1.8s}.hh-icon img:nth-child(5){animation-delay:2.4s}
+.hh-icon img:nth-child(6){animation-delay:3s}
+@keyframes hh-step{0%{opacity:0;transform:scale(.4) rotate(-20deg)}3%{opacity:1;transform:scale(1.08) rotate(0)}6%{transform:scale(1)}15.5%{opacity:1;transform:scale(1)}16.67%,100%{opacity:0;transform:scale(.8)}}
+.links{display:flex;flex-wrap:wrap;gap:0 28px;font-weight:500}
+.links a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+.burger{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-10px;padding:0;background:none;border:0;color:var(--ink);cursor:pointer}
+.burger svg+svg,.burger[aria-expanded="true"] svg:first-of-type{display:none}.burger[aria-expanded="true"] svg+svg{display:block}
+@media(max-width:1100px){.js-nav .burger{display:flex}.js-nav .links{display:none;flex-basis:100%;flex-direction:column;padding:0 0 12px;font-size:19px}.js-nav.open .links{display:flex}.js-nav .links a{border-top:1px solid rgba(3,3,3,.12)}}
+@media(max-width:700px){.top nav{padding-top:6px;padding-bottom:6px}.brand{font-size:19px}}
+</style>
+<header class="top">
+<nav aria-label="Hauptnavigation">
+<a class="brand" href="#top"><span class="hh-icon" aria-hidden="true"><img src="img/nav/klebstofftube.svg" alt=""><img src="img/nav/pinsel.svg" alt=""><img src="img/nav/klebeband.svg" alt=""><img src="img/nav/grosser-knopf-von-vorn.svg" alt=""><img src="img/nav/schere.svg" alt=""><img src="img/nav/wollknaeuel-mit-losem-fadenende.svg" alt=""></span>HobbyHoppa</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="nav-links"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span class="sr">Menü</span></button>
+<div class="links" id="nav-links">
+<a href="#ueberblick">Überblick</a>
+<a href="#herausforderung">Herausforderung</a>
+<a href="#vorgehen">Vorgehen</a>
+<a href="#ergebnisse">Ergebnisse</a>
+<a href="#learnings">Learnings</a>
+<a href="#prototyp">Prototyp</a>
+<a href="#kontakt">Kontakt</a>
+</div>
+</nav>
+</header>
+<script>
+(function(){var n=document.querySelector('.top nav'),b=n.querySelector('.burger');n.classList.add('js-nav');
+function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')}
+b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
+n.querySelectorAll('.links a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}});
+var m=window.matchMedia('(min-width:1101px)');(m.addEventListener?m.addEventListener('change',function(e){if(e.matches)set(false)}):m.addListener(function(e){if(e.matches)set(false)}))})();
+</script>
+
+<main>
+<style>
+.kicker-bar{max-width:1920px;margin:0 auto;padding:20px var(--edge) 0}
+.hero2{max-width:1920px;margin:0 auto;padding:0 var(--edge) 32px 0;display:grid;grid-template-columns:minmax(0,47fr) minmax(0,53fr);gap:0 4%;align-items:center}
+.hero2-art{position:relative;aspect-ratio:940/800;container-type:inline-size;overflow:hidden}
+.hero2-art img{position:absolute}
+.hero2-text{display:flex;flex-direction:column;gap:18px;padding:24px 0}
+.hero2-mark{font-family:Outfit,sans-serif;font-weight:800;font-size:clamp(40px,5vw,88px);line-height:.9;letter-spacing:-.02em}
+.hero2 h1{font-size:clamp(30px,3.4vw,52px);line-height:1.08;letter-spacing:-.01em}
+.hero-intro{font-size:clamp(18px,1.45vw,22px);max-width:640px}
+@media(max-width:900px){.hero2{grid-template-columns:1fr;padding:0 0 24px}.hero2-art{width:min(80%,520px)}.hero2-text{padding:8px var(--edge) 32px}}
+@media(max-width:700px){.kicker-bar{padding-top:16px}.kicker-bar .label{font-size:13px}}
+</style>
+<div class="kicker-bar" id="top"><p class="label">Case Study · Capstone-Projekt des Product Management Bootcamps von neuefische · 2026</p></div>
+<section class="hero2" aria-labelledby="hero-title">
+<div class="hero2-art" role="img" aria-label="Bauhaus-Grafik: Schwarz-Weiß-Foto von Pinseln, die waagerecht von links ins Bild ragen, vor einem großen Coral-Kreis">
+<img src="img/hero-kreis-verlauf.webp" alt="" style="left:23.2766cqw;top:6.383cqw;width:72.3404cqw;height:72.3404cqw">
+<img src="img/hero-pinsel-quer.png" alt="" style="left:-3.1064cqw;top:15.4255cqw;width:75.8511cqw;height:54.2553cqw">
+</div>
+<div class="hero2-text">
+<p class="hero2-mark" aria-hidden="true">HOBBYHOPPA</p>
+<h1 id="hero-title"><span class="sr">HobbyHoppa: </span>Vom Ausmisten zum Ausprobieren</h1>
+<p class="hero-intro">Mika hat ein Zimmer voller Makramee-Garn, Holzringe und Perlen, beschäftigt sich aber derzeit lieber mit Linoldruck. Katrin würde Makramee gern ausprobieren, will aber kein Material neu kaufen, das am Ende vielleicht nur herumliegt. <strong>Mika hat, was Katrin braucht.</strong><br>HobbyHoppa bringt die beiden zusammen.</p>
+<p class="small" style="max-width:560px">Mika und Katrin sind Personas aus meinen Research-Daten. Namen, Alter, Berufe und Alltagsszenen sind Illustration.</p>
+</div>
+</section>
+
+<style>
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.sec-head h2{font-size:clamp(32px,4.2vw,44px);line-height:1.1}
+.sec-head span{flex:none;width:24px;height:24px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin-top:48px}
+.stat{border-top:2px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:Outfit,sans-serif;font-size:clamp(34px,4vw,44px);line-height:1}
+.stat span{line-height:1.4}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin-top:48px;padding:24px 28px;background:var(--paper)}
+.facts p+p{margin-top:6px;line-height:1.5}
+@media(max-width:900px){.stats,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.facts{grid-template-columns:1fr;padding:20px}}
+</style>
+<section id="ueberblick" class="sand">
+<div class="wrap" style="position:relative">
+<div class="sec-head"><span aria-hidden="true" style="background:var(--peri)"></span><h2>Überblick</h2><img class="illu" src="img/komposition-weitergeben.webp" alt="" style="--t:72px;--w:290px;--wm:110px"></div>
+<p class="lead">HobbyHoppa ist eine gemeinnützige Kreislauf-Community, in der Menschen ungenutztes Hobby-Material verschenken und finden.<br>Im Capstone-Abschlussprojekt meiner PM-Weiterbildung habe ich das Produkt allein von der Idee bis zum getesteten Prototyp entwickelt. Der wichtigste Befund: Das Problem, das fast alle kennen, ist nicht der Grund, warum Menschen die Plattform nutzen würden.</p>
+<div class="stats">
+<div class="stat"><b>48</b><span>Befragte in der Online-Umfrage</span></div>
+<div class="stat"><b>5</b><span>qualitative Interviews</span></div>
+<div class="stat"><b>4</b><span>Personas aus einer Clusteranalyse</span></div>
+<div class="stat"><b>2 von 2</b><span>Testpersonen schafften das Inserat ohne Hilfe</span></div>
+</div>
+<div class="facts">
+<div><p class="label">Meine Rolle</p><p>Solo – Product Management, User Research, UX-Design, Prototyping</p></div>
+<div><p class="label">Rahmen</p><p>Capstone im Product Management Bootcamp von neuefische, 24.08.–18.12.2026</p></div>
+<div><p class="label">Umfang</p><p>Discovery, Strategie, MVP-Scope, Prototyp (Vibecoding) und Lo-Fi-Usability-Test. Kein Backend, kein echter Launch.</p></div>
+<div><p class="label">Tools</p><p>Miro, Tally, Python (Statistik), FigJam, Figma, Lovable, Jira, Confluence, Claude</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.split{display:flex;flex-wrap:wrap;gap:40px 64px;align-items:center}
+.split-main{flex:1 1 520px;display:flex;flex-direction:column;gap:32px}
+.quote{margin:0;padding:28px 32px;background:var(--peri)}
+.quote.bleed-l{margin-left:calc(-1*var(--bleed));padding-left:var(--bleed)}
+.quote.bleed-r{margin-right:calc(-1*var(--bleed));padding-right:var(--bleed)}
+.quote blockquote{margin:0 0 10px;font-family:Outfit,sans-serif;font-weight:500;font-size:clamp(22px,2.6vw,30px);line-height:1.3}
+.kiste{flex:0 1 360px;min-width:240px;width:360px;height:auto;margin-left:auto}
+.dark{margin-top:56px;padding:40px 48px;background:var(--ink);color:var(--paper)}
+.dark p{max-width:820px}
+.dark .big{margin-bottom:12px;font-family:Outfit,sans-serif;font-weight:700;font-size:clamp(24px,2.6vw,30px);line-height:1.25}
+@media(max-width:700px){.quote{padding:22px 22px}.quote.bleed-l{padding-left:20px}.quote.bleed-r{padding-right:20px}.dark{padding:28px 22px}.kiste{flex-basis:100%;width:100%;max-width:240px}}
+</style>
+<section id="herausforderung" class="wrap">
+<div class="sec-head"><span aria-hidden="true" style="width:26px;background:var(--coral);clip-path:polygon(50% 0,100% 100%,0 100%)"></span><h2>Die Herausforderung</h2></div>
+<div class="split">
+<div class="split-main">
+<figure class="quote bleed-l">
+<blockquote>„Hab mir eine Cuttermatte und ein Passepartout-Messer gekauft, um die tollsten Passepartouts zu schneiden. Liegt dummerweise nur rum.“</blockquote>
+<figcaption class="label">Teilnehmer*in der Umfrage</figcaption>
+</figure>
+<p>Menschen mit wechselnden Interessen sammeln beim Ausprobieren neuer Hobbys einen „Friedhof“ aus ungenutztem oder angefangenem Material. Sie behalten es, weil sich Weggeben anfühlt, als würden sie die Hoffnung auf das Projekt aufgeben. Andere fangen gar nicht erst an, weil ihnen Zeit fehlt und Material Geld kostet. Eine Plattform, die genau dieses Material unter Gleichgesinnten zirkulieren lässt, fehlt.</p>
+</div>
+<img class="kiste" src="img/kiste.webp" alt="Illustration: offene Kiste voller Hobby-Material mit Wollknäuel, Stricknadeln und Pinsel">
+</div>
+<div class="dark">
+<p class="big">Der eigentliche Konkurrent ist keine Plattform, sondern das Nichtstun.</p>
+<p>Wer Material aus Hoffnung behält und wenig Zeit oder Motivation hat, lässt es im Zweifel einfach liegen. Jede Minute Reibung auf der Plattform konkurriert damit.</p>
+</div>
+</section>
+
+<style>
+.wp{margin-top:72px;padding-top:32px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:32px 64px}
+.wp-teaser{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.wp-teaser a{height:100%;display:flex;flex-direction:column;gap:6px;padding:22px 24px 24px;background:var(--paper);border-top:4px solid var(--coral);text-decoration:none;transition:transform .15s ease}
+.wp-teaser a:hover{transform:translateY(-3px);color:var(--ink)}
+.t-num{font-family:Outfit,sans-serif;font-weight:700;font-size:28px;line-height:1;color:var(--coral)}
+.t-title{margin:4px 0 6px;font-family:Outfit,sans-serif;font-weight:700;font-size:22px;line-height:1.2}
+.t-was{color:var(--muted);text-decoration:line-through;line-height:1.4}
+.t-ist{font-family:Outfit,sans-serif;font-weight:700;font-size:19px;line-height:1.3}
+.wp-wrap{padding-top:72px}.wp-wrap .wp{margin-top:0;padding-top:0;border-top:0}
+#vorgehen>.wrap:first-child{padding-bottom:72px}
+.wp-side{flex:0 1 320px;min-width:260px;display:flex;flex-direction:column;gap:10px}
+.wp-num{font-family:Outfit,sans-serif;font-weight:700;font-size:44px;line-height:1;color:var(--coral)}
+.wp-side h3{margin:4px 0 12px;font-size:30px;line-height:1.2}
+.was{color:var(--muted);text-decoration:line-through}
+.ist{font-family:Outfit,sans-serif;font-weight:700;font-size:22px;line-height:1.3}
+.wp-main{flex:1 1 520px;display:flex;flex-direction:column;gap:32px}
+.wp-main .label{margin-bottom:8px}
+.decision{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px 40px;align-items:baseline;padding:32px 40px;background:var(--ink);color:var(--paper)}
+.decision .label{flex:0 0 auto;margin:0;color:var(--coral)}
+.decision .label::before{content:"";display:inline-block;width:12px;height:12px;margin-right:10px;background:var(--coral)}
+.decision p+p{flex:1 1 480px;font-family:Outfit,sans-serif;font-weight:500;font-size:clamp(20px,2vw,24px);line-height:1.4}
+.figcap{margin:0 0 12px;font-weight:700}
+.chart{margin:0}
+.row{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:center;min-height:40px;padding:2px 0}
+.row>span{font-size:14px;line-height:1.3}
+.track{position:relative;height:40px}
+.plot{position:absolute;top:0;bottom:0;left:52px;right:52px}
+.axis{position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--ink)}
+.bar{position:absolute;top:9px;height:22px;background:var(--ink)}
+.bar.ns{background:var(--grey)}.bar.neg{background:var(--coral)}
+.val{position:absolute;top:10px;font-size:14px;font-weight:700;white-space:nowrap}
+.val.ns{font-weight:400;color:var(--muted)}
+.ticks{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;margin-top:6px;font-size:14px;color:var(--muted)}
+.ticks div{display:flex;justify-content:space-between;padding:0 52px}
+.personas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.persona{display:flex;flex-direction:column;gap:4px}
+.persona img{width:100%;height:auto;aspect-ratio:800/940}
+.persona p{margin-top:6px;font-size:14px;line-height:1.4}
+.ranks{display:flex;flex-wrap:wrap;gap:16px 24px}
+.rank{flex:1 1 160px;border-top:6px solid var(--coral);padding-top:12px;display:flex;flex-direction:column;gap:6px}
+.rank.ns{border-color:var(--grey)}
+.rank b{font-family:Outfit,sans-serif;font-size:44px;line-height:1}
+.rank span{font-size:14px}
+@media(max-width:700px){.wp-teaser{grid-template-columns:1fr;gap:12px}.decision{padding:24px 22px}.wp-wrap{padding-top:44px}#vorgehen>.wrap:first-child{padding-bottom:48px}.wp{margin-top:56px}.wp-side{min-width:0;flex-basis:100%}.row,.ticks{grid-template-columns:110px minmax(0,1fr);gap:10px}.row>span{font-size:13px}.plot{left:40px;right:64px}.ticks div{padding:0 64px 0 40px;font-size:12px;white-space:nowrap}.personas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="vorgehen" class="sand">
+<div class="wrap">
+<div class="sec-head"><span aria-hidden="true" style="border-radius:50%;background:var(--peri)"></span><h2>Vorgehen</h2></div>
+<p class="lead">Aus fünf Interviews entstanden acht Hypothesen, eine Online-Umfrage mit 48 Teilnehmenden hat sie geprüft (Korrelationen und Gruppenvergleiche, korrigiert für multiples Testen). Dazu kam eine Analyse von sieben Wettbewerbern. Drei Ergebnisse haben das Produkt verändert.</p>
+<ul class="wp-teaser" aria-label="Die drei Wendepunkte"><li><a href="#wendepunkt-1"><span class="t-num" aria-hidden="true">01</span><span class="t-title">Positionierung</span><span class="t-was"><span class="sr">Vorher: </span>Ausmisten</span><span class="t-ist"><span aria-hidden="true">→ </span><span class="sr">Nachher: </span>Ausprobieren</span></a></li><li><a href="#wendepunkt-2"><span class="t-num" aria-hidden="true">02</span><span class="t-title">Zielgruppe</span><span class="t-was"><span class="sr">Vorher: </span>Plattform für Neurodivergente</span><span class="t-ist"><span aria-hidden="true">→ </span><span class="sr">Nachher: </span>Menschen mit wechselnden Interessen</span></a></li><li><a href="#wendepunkt-3"><span class="t-num" aria-hidden="true">03</span><span class="t-title">Ablauf</span><span class="t-was"><span class="sr">Vorher: </span>Hürde beim Inserieren</span><span class="t-ist"><span aria-hidden="true">→ </span><span class="sr">Nachher: </span>Hürde bei der Übergabe</span></a></li></ul>
+
+</div>
+<div class="banner" role="img" aria-label="Banner Wendepunkt 1: Schwarz-Weiß-Foto einer Hand beim Sticken, darunter eine Coral-Halbkreisschale, die auch die Lücke zwischen Hand und Stoff füllt, links der Schriftzug Entdecken">
+<div class="b-art"><img src="img/wp1-halbkreis-v2.webp" alt="" style="left:22.4011cqw;top:43.4931cqw;width:77.5989cqw;height:49.7926cqw"><img src="img/wp1-sticken.png" alt="" style="left:20cqw;top:0;width:80cqw;height:54.6248cqw"></div>
+<p class="b-kick" aria-hidden="true">Wendepunkt 1</p>
+<p class="b-title" aria-hidden="true">ENTDECKEN</p>
+<p class="b-sub" aria-hidden="true">vor Verzicht</p>
+<p class="b-meta" aria-hidden="true">Positionierung · n = 48</p>
+</div>
+<div class="wrap wp-wrap">
+<article id="wendepunkt-1" class="wp">
+<div class="wp-side">
+<span class="wp-num" aria-hidden="true">01</span>
+<h3>Positionierung</h3>
+<span class="was"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Vorher: </span>Ausmisten</span>
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#030303" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+<span class="ist"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Nachher: </span>Ausprobieren</span>
+<figure class="quote bleed-l" style="margin-top:24px"><blockquote>„70 % verschwinden, 30 % setze ich um.“</blockquote><figcaption class="label">Interviewpartner*in über angefangene Projekte</figcaption></figure>
+</div>
+<div class="wp-main">
+<div><p class="label">Daten</p><p>92 % behalten Material aus Hoffnung, das hängt aber nicht signifikant mit der Nutzungsabsicht zusammen. Signifikant sind Neugier, Community und das Interesse am Verbleib des Materials.</p></div>
+<figure class="chart">
+<figcaption class="figcap">Was hängt mit der Nutzungsabsicht zusammen? (Spearman ρ, n = 48)</figcaption>
+<div class="row"><span>Neugier auf Neues</span><div class="track"><div class="plot"><span class="axis"></span><span class="bar" style="left:50%;width:36%"></span><span class="val" style="left:calc(86% + 8px)">+0,40</span></div></div></div>
+<div class="row"><span>Community-Bedürfnis</span><div class="track"><div class="plot"><span class="axis"></span><span class="bar" style="left:50%;width:34.2%"></span><span class="val" style="left:calc(84.2% + 8px)">+0,38</span></div></div></div>
+<div class="row"><span>Interesse am Verbleib des Materials</span><div class="track"><div class="plot"><span class="axis"></span><span class="bar" style="left:50%;width:33.3%"></span><span class="val" style="left:calc(83.3% + 8px)">+0,37</span></div></div></div>
+<div class="row"><span>Material behalten aus Hoffnung</span><div class="track"><div class="plot"><span class="axis"></span><span class="bar ns" style="left:50%;width:24.3%"></span><span class="val ns" style="left:calc(74.3% + 8px)">+0,27 n. s.</span></div></div></div>
+<div class="row"><span>Schuldgefühle</span><div class="track"><div class="plot"><span class="axis"></span><span class="bar ns" style="left:50%;width:9.9%"></span><span class="val ns" style="left:calc(59.9% + 8px)">+0,11 n. s.</span></div></div></div>
+<div class="row"><span>Hygiene-Bedenken</span><div class="track"><div class="plot"><span class="axis"></span><span class="bar neg" style="right:50%;width:34.2%"></span><span class="val" style="right:calc(84.2% + 8px)">−0,38</span></div></div></div>
+<div class="ticks"><span></span><div><span>← bremst</span><span>0</span><span>fördert →</span></div></div>
+<p class="small" style="margin-top:10px">Schwarz: signifikant fördernd · Grau: nicht signifikant (n. s.) · Orange: signifikant bremsend</p>
+</figure>
+</div>
+<div class="decision"><p class="label">Entscheidung</p><p>Positionierung umgedreht: „Entdecken vor Verzicht“. Das Onboarding fragt „Was willst du als Nächstes ausprobieren?“ statt „Räum deinen Bastelschrank auf“.</p></div>
+</article>
+
+</div>
+<div class="banner" role="img" aria-label="Banner Wendepunkt 2: Schwarz-Weiß-Foto vieler Farbdosen am rechten Rand über die ganze Höhe, dahinter lugt ein Periwinkle-Halbkreis hervor, links der Schriftzug Zielgruppe">
+<img src="img/wp2b-halbkreis.webp" alt="" style="left:57.5521cqw;top:6.6146cqw;width:52.7083cqw;height:26.3542cqw">
+<img src="img/wp2b-farbdosen.png" alt="" style="right:0;top:0;width:28.7905cqw;height:41.6667cqw">
+<p class="b-kick" aria-hidden="true">Wendepunkt 2</p>
+<p class="b-title" aria-hidden="true">ZIELGRUPPE</p>
+<p class="b-sub" aria-hidden="true">breit statt Nische</p>
+<p class="b-meta" aria-hidden="true">Zielgruppe · 12 Dimensionen</p>
+</div>
+<div class="wrap wp-wrap">
+<article id="wendepunkt-2" class="wp">
+<div class="wp-side">
+<span class="wp-num" aria-hidden="true">02</span>
+<h3>Zielgruppe</h3>
+<span class="was"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Vorher: </span>Plattform für Neurodivergente</span>
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#030303" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+<span class="ist"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Nachher: </span>Menschen mit wechselnden Interessen</span>
+</div>
+<div class="wp-main">
+<div><p class="label">Daten</p><p>Von zwölf Dimensionen unterscheiden sich neurodivergente und nicht-neurodivergente Befragte nur beim Community-Bedürfnis signifikant.</p></div>
+<figure style="margin:0">
+<figcaption class="figcap">Vier Personas aus einer Clusteranalyse der Umfragedaten</figcaption>
+<div class="personas">
+<div class="persona"><img src="img/persona-mika.png" alt="Persona-Karte Mika, 38, Kreislauf-Hopper*in: Treiber, höchste Nutzungsabsicht"><p>Treiber, höchste Nutzungsabsicht</p></div>
+<div class="persona"><img src="img/persona-sandra.png" alt="Persona-Karte Sandra, 39, die routinierte Weitergeberin: größte Gruppe"><p>Größte Gruppe, liefert das Volumen</p></div>
+<div class="persona"><img src="img/persona-katrin.png" alt="Persona-Karte Katrin, 52, die Einsteigerin ohne Material-Hobby: Nachfrage-Seite"><p>Nachfrage-Seite, aber die adoptionsschwächste Gruppe</p></div>
+<div class="persona"><img src="img/persona-tobias.png" alt="Persona-Karte Tobias, 29, der Pragmatiker: Anti-Persona, bewusst nicht Zielgruppe"><p>Würde nur verkaufen, ist selbst neurodivergent</p></div>
+</div>
+<p class="small" style="margin-top:12px">Namen, Alter und Berufe der Personas sind Illustration; Werte, Zitate und Verhalten stammen aus den Daten.</p>
+</figure>
+</div>
+<div class="decision"><p class="label">Entscheidung</p><p>Kernzielgruppe sind Menschen mit wechselnden Interessen (Novelty-Seeker). Neurodivergenz-freundliches Design bleibt.</p></div>
+</article>
+
+</div>
+<div class="banner" role="img" aria-label="Banner Wendepunkt 3: Schwarz-Weiß-Foto von Wollknäueln in einer Holzkiste, darunter ein nach unten zeigendes Verlaufsdreieck, links der Schriftzug Übergabe">
+<div class="b-art"><img src="img/wp3-dreieck.webp" alt="" style="left:34.1603cqw;top:59.6851cqw;width:65.8397cqw;height:58.9149cqw"><img src="img/wp3-wolle.png" alt="" style="left:25cqw;top:0;width:75cqw;height:59.6851cqw"></div>
+<p class="b-kick" aria-hidden="true">Wendepunkt 3</p>
+<p class="b-title" aria-hidden="true">ÜBERGABE</p>
+<p class="b-sub" aria-hidden="true">die Hürde nach dem Inserieren</p>
+<p class="b-meta" aria-hidden="true">Hürden im Ablauf · n = 48</p>
+</div>
+<div class="wrap wp-wrap">
+<article id="wendepunkt-3" class="wp">
+<div class="wp-side">
+<span class="wp-num" aria-hidden="true">03</span>
+<h3>Ablauf</h3>
+<span class="was"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Vorher: </span>Hürde beim Inserieren</span>
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#030303" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+<span class="ist"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Nachher: </span>Hürde bei der Übergabe</span>
+</div>
+<div class="wp-main">
+<div><p class="label">Daten</p><p>Am unangenehmsten sind Verhandeln und die Übergabe, Fotografieren ist der harmloseste Schritt.</p></div>
+<figure style="margin:0">
+<figcaption class="figcap">Wie unangenehm ist welcher Schritt? (Auszug, Ø Rang, 1 = am unangenehmsten)</figcaption>
+<div class="ranks">
+<div class="rank"><b>2,50</b><span>Verhandeln</span></div>
+<div class="rank"><b>2,58</b><span>Übergabe oder Versand</span></div>
+<div class="rank ns"><b>3,88</b><span>Fotografieren</span></div>
+</div>
+</figure>
+</div>
+<div class="decision"><p class="label">Entscheidung</p><p>Kein Geldfluss, also kein Verhandeln. Kontakt über Nachrichten-Bausteine statt freiem Chat. Leitlinie „Schritte streichen statt begleiten“: Was HobbyHoppa außerhalb der App abnehmen kann, nimmt es ab. Die Übergabe bleibt das größte Usability-Risiko.</p></div>
+</article>
+</div>
+</section>
+
+<style>
+.sub{margin:0 0 16px;font-size:clamp(24px,2.6vw,30px);line-height:1.2}
+.sub.gap{margin-top:80px}
+.t{width:100%;border-collapse:separate;border-spacing:0}
+.t th,.t td{padding:16px 20px 16px 0;text-align:left;vertical-align:top;border-bottom:1px solid rgba(3,3,3,.18)}
+.t thead th{border-bottom:2px solid var(--ink);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.t tbody tr:last-child>*{border-bottom:0}
+.shot{display:block;width:100%;height:auto;background:#fff;border:2px solid var(--ink)}
+.screens{display:flex;flex-wrap:wrap;gap:32px;margin-top:32px;align-items:flex-start}
+.screens figure{margin:0}
+.wires{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.figlabel{margin:0 0 10px}
+.badge{align-self:flex-start;padding:5px 12px;border:1.5px solid var(--ink);font-size:14px;font-weight:700}
+.outlook{margin-top:80px;padding:32px 36px;background:var(--sand);display:flex;flex-direction:column;gap:14px}
+.outlook p{max-width:820px}
+.rm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;margin-top:6px}
+.rm-col{padding-top:14px;border-top:4px solid var(--ink)}.rm-1{border-color:var(--coral)}.rm-2{border-color:var(--peri)}
+.rm-col h4{margin:6px 0 10px;font-size:22px;line-height:1.2}
+.rm-col ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:16px;line-height:1.45}
+.rm-tag{margin-left:8px;padding:2px 8px;border:1.5px solid var(--ink);font-size:12px;letter-spacing:.06em}
+@media(max-width:900px){.rm{grid-template-columns:1fr}}
+.valid{display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end}
+.valid>p{flex:1 1 520px}
+@media(max-width:600px){
+.t thead{display:none}.t tr{display:block;padding:12px 0;border-bottom:1px solid rgba(3,3,3,.18)}.t tbody tr:last-child{border-bottom:0}
+.t th,.t td{display:block;border:0!important;padding:3px 0}
+.t td::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wires{grid-template-columns:repeat(2,minmax(0,1fr))}.outlook{padding:24px 22px}.sub.gap{margin-top:56px}}
+</style>
+<section id="umsetzung" class="wrap">
+<h3 class="sub">Bewusste Trade-offs</h3>
+<table class="t">
+<thead><tr><th scope="col" style="width:28%">Entscheidung</th><th scope="col" style="width:32%">Darauf verzichte ich</th><th scope="col">Aber</th></tr></thead>
+<tbody>
+<tr><th scope="row">Kein Geldfluss, Weitergabe nur als Verschenken</th><td data-l="Darauf verzichte ich">Wer Geld sparen, verdienen oder tauschen will, wird vorerst kaum gewonnen</td><td data-l="Aber">Verhandeln entfällt, der unangenehmste Schritt (Ø Rang 2,50). Und Zeit ist die größere Barriere als Geld (81 % vs. 54 %).</td></tr>
+<tr><th scope="row">Breite Zielgruppe statt nur Neurodivergente</th><td data-l="Darauf verzichte ich">Kein starker „Das ist für uns“-Effekt in Neurodivergenz-Communitys</td><td data-l="Aber">Die Gruppen unterscheiden sich nur in 1 von 12 Dimensionen. Breitere Reichweite, und neurodivergenz-freundliches Design bleibt.</td></tr>
+<tr><th scope="row">Nachrichten-Bausteine statt freiem Chat</th><td data-l="Darauf verzichte ich">Weniger Flexibilität bei individuellen Absprachen</td><td data-l="Aber">Weniger Reibung bei Absprache und Übergabe, dem zweitunangenehmsten Schritt (Ø Rang 2,58)</td></tr>
+</tbody>
+</table>
+
+<h3 class="sub gap">Lösung: Core Path „Angebot inserieren“</h3>
+<p class="lead">Ohne Angebote bleibt die Materialbörse leer. Deshalb habe ich zuerst den Weg gestaltet, der Material auf die Plattform bringt: User Flow, Lo-Fi-Wireframes und einen klickbaren Figma-Prototyp.</p>
+<figure style="margin:32px 0 0"><figcaption class="label figlabel">User Flow · FigJam</figcaption><img class="shot" src="img/user-flow.png" alt="User Flow „Angebot inserieren“ von der Materialbörse über Login, Typ, Foto, Formular und Pflichtfeld-Prüfung bis zum veröffentlichten Inserat" style="aspect-ratio:2736/757"></figure>
+<div class="screens">
+<figure style="flex:3 1 520px"><figcaption class="label figlabel">Lo-Fi-Wireframes · Figma</figcaption>
+<div class="wires">
+<img class="shot" src="img/wireframe-1-typ.png" alt="Wireframe 1: Typ wählen, Angebot oder Gesuch" style="aspect-ratio:390/844">
+<img class="shot" src="img/wireframe-2-foto.png" alt="Wireframe 2: Foto hochladen" style="aspect-ratio:390/844">
+<img class="shot" src="img/wireframe-3-formular.png" alt="Wireframe 3: Formular mit Fehlermeldung beim fehlenden Zustand" style="aspect-ratio:390/844">
+<img class="shot" src="img/wireframe-4-erfolg.png" alt="Wireframe 4: Erfolgsseite, Inserat ist online" style="aspect-ratio:390/844">
+</div></figure>
+<figure style="flex:2 1 360px"><figcaption class="label figlabel">Prototyp · Lovable</figcaption><img src="img/prototyp-lovable.png" alt="Prototyp auf einem iPad: Materialbörse mit „Finde dein neues Hobby.“, Suche, Filter-Tags und Inseratskarten wie Merino-Wollreste und Acrylfarben-Set" style="width:100%;height:auto;aspect-ratio:1406/1584"></figure>
+</div>
+
+<h3 class="sub gap">Validierung: Usability-Test</h3>
+<div class="valid">
+<p>Zwei moderierte Sessions mit lautem Denken, Testpersonen passend zu Katrin und Mika. Beide schafften das Inserat ohne Hilfe in drei bis vier Minuten.</p>
+<figure class="quote bleed-r" style="flex:0 1 calc(360px + var(--bleed))"><blockquote>„intuitiv und clean“</blockquote><figcaption class="label">Testperson 1</figcaption></figure>
+</div>
+<table class="t" style="margin-top:28px">
+<thead><tr><th scope="col" style="width:28%">Getestet</th><th scope="col" style="width:32%">Danach</th><th scope="col">Auslöser</th></tr></thead>
+<tbody>
+<tr><th scope="row">Login erst beim Veröffentlichen</th><td data-l="Danach">Login an den Anfang</td><td data-l="Auslöser">Der späte Login irritierte beide Testpersonen</td></tr>
+<tr><th scope="row">Mehrfachauswahl bei allen Chips</th><td data-l="Danach">Einfachauswahl für Kategorie, Zustand und Umfang</td><td data-l="Auslöser">Eine Person übersah drei Pflichtfelder</td></tr>
+<tr><th scope="row">Verschenken oder Tauschen</th><td data-l="Danach">Nur Verschenken</td><td data-l="Auslöser">Bewusst gegen das Feedback: Tauschen verdoppelt die Übergabe, das größte Risiko</td></tr>
+</tbody>
+</table>
+
+</section>
+
+<style>
+.learn{margin:0;padding:0;list-style:none;max-width:820px;display:flex;flex-direction:column;gap:12px}
+.learn li{display:flex;gap:16px}
+.learn li::before{content:"";flex:none;width:12px;height:12px;margin-top:9px;background:var(--coral)}
+.takeaway{margin:48px 0 0;padding:48px 56px;background:var(--ink);color:var(--paper)}
+.takeaway blockquote{margin:0;max-width:820px;font-family:Outfit,sans-serif;font-weight:700;font-size:clamp(23px,2.6vw,30px);line-height:1.22}
+.honest{margin-top:56px;padding-top:20px;border-top:1px solid rgba(3,3,3,.25)}
+.honest-grid{display:flex;flex-wrap:wrap;gap:16px 40px;font-size:14px;line-height:1.55}
+.honest-grid>div{flex:1 1 280px}
+@media(max-width:700px){.takeaway{padding:28px 22px}}
+</style>
+<section id="ergebnisse" class="sand">
+<div class="wrap" style="position:relative">
+<div class="sec-head" style="margin-bottom:24px"><span aria-hidden="true" style="background:var(--coral)"></span><h2>Ergebnisse</h2><img class="illu" src="img/komposition-zuschnitt.webp" alt="" style="--t:30px;--w:200px;--wm:96px"></div>
+<table class="t">
+<thead><tr><th scope="col" style="width:35%">Ziel</th><th scope="col">Ergebnis</th></tr></thead>
+<tbody>
+<tr><th scope="row">Verstehen, was hindert und motiviert</th><td data-l="Ergebnis">Drei Treiber (Neugier, Community, Verbleib des Materials), eine Bremse (Hygiene-Bedenken). Zeit ist die größere Barriere als Geld (81 % vs. 54 %).</td></tr>
+<tr><th scope="row">Einen schlanken MVP-Scope festlegen</th><td data-l="Ergebnis">Angebot und Gesuch ohne Geldfluss, Vertrauens-Layer, minimaler Feed; Trade-offs mit Begründung dokumentiert</td></tr>
+<tr><th scope="row">Den wichtigsten Flow ohne Hilfe nutzbar machen</th><td data-l="Ergebnis">2 von 2 ohne Hilfe, 3–4 Minuten, Einfachheit 6 von 7</td></tr>
+</tbody>
+</table>
+<p class="lead" style="margin-top:28px"><strong>Unerwartet:</strong> Klare Zustandsangaben waren die am höchsten bewertete Anforderung überhaupt. Nachhaltigkeit, die ich als Motiv erwartet hatte, nannte nur eine von 48 Personen.</p>
+</div>
+</section>
+
+<section id="learnings" class="wrap" style="position:relative;padding-bottom:96px">
+<div class="sec-head" style="margin-bottom:24px"><span aria-hidden="true" style="width:28px;height:14px;border-radius:14px 14px 0 0;background:var(--peri)"></span><h2>Learnings</h2><img class="illu" src="img/komposition-lernen.webp" alt="" style="--t:120px;--w:230px;--wm:88px"></div>
+<h3 style="margin:0 0 14px;font-weight:600;font-size:22px">Was ich gelernt habe</h3>
+<ul class="learn">
+<li><span><strong>Die schwierigsten Schritte liegen außerhalb des Produkts.</strong> Absprache, Verpacken und Versand passieren nicht in der App. Gutes Produktdesign streicht Schritte, statt nur Screens zu gestalten.</span></li>
+<li><span><strong>Feedback ist Input, keine Entscheidung.</strong> Eine Testperson fand die Option Tauschen gut. Ich habe sie trotzdem gestrichen, weil Tauschen die Übergabe verdoppelt, das größte Risiko.</span></li>
+<li><span><strong>Klein testen lohnt sich.</strong> Zwei Sessions haben zehn Probleme aufgedeckt, fünf davon bei beiden Personen.</span></li>
+</ul>
+<figure class="takeaway">
+<blockquote>Das Problem, das alle kennen, ist nicht automatisch der Grund, ein Produkt zu nutzen. Erst die Daten haben gezeigt, wo der Hebel liegt: in der Neugier auf Neues und in der Community, nicht im Problem selbst.</blockquote>
+</figure>
+<div class="outlook" style="margin-top:56px">
+<h3 style="font-size:clamp(24px,2.6vw,30px);line-height:1.25">Ausblick: Roadmap</h3>
+<div class="rm">
+<div class="rm-col rm-0"><p class="label">Now · bis 18.12.2026</p><h4>Capstone abschließen</h4><ul><li>Prototyp nach dem Usability-Test überarbeiten</li><li>Case Study und Abschlusspitch</li></ul></div>
+<div class="rm-col rm-1"><p class="label">Next <span class="rm-tag">Szenario</span></p><h4>MVP und Softlaunch</h4><ul><li>Welle 1: Kern-Flow mit Kontaktaufnahme, Vertrauens-Layer, Tracking und rechtlichem Rahmen</li><li>Softlaunch in einer Region mit Crafting-Fokus, Seed-Inserate vorab</li><li>Welle 2: minimaler Community-Feed</li><li>Parallel: Trägerstruktur und Förderanträge</li></ul></div>
+<div class="rm-col rm-2"><p class="label">Later <span class="rm-tag">Szenario</span></p><h4>Launch und Ausbau</h4><ul><li>Öffentlicher Launch, wenn die Softlaunch-Daten ein Go ergeben</li><li>Entdecken erleichtern, etwa mit Projektfinder und Umkreissuche</li><li>Neue Modi wie Verleihen und Tauschen</li><li>Weitere Hobbys und Regionen</li></ul></div>
+</div>
+</div>
+<div class="honest">
+<h3 style="margin:0 0 14px;font-weight:600;font-size:18px">Was echt ist und was nicht</h3>
+<div class="honest-grid">
+<div><p class="label" style="margin-bottom:4px">Durchgeführt</p><p>Interviews, Umfrage und Statistik, Personas, Wettbewerbsanalyse, User Flow, Wireframes, Prototyp, Usability-Test</p></div>
+<div><p class="label" style="margin-bottom:4px">Simuliert oder Szenario</p><p>Roadmap ab Next, Release-Plan, KPI-Zielwerte, Aufwandsschätzung, Finanzierung</p></div>
+<div><p class="label" style="margin-bottom:4px">Illustration</p><p>Namen, Alter, Berufe und Alltagsszenen der Personas</p></div>
+</div>
+</div>
+</section>
+</main>
+
+<style>
+.foot{background:var(--ink);color:var(--paper)}
+.foot .wrap{padding-top:56px;padding-bottom:56px}
+.foot h2{margin:0 0 16px;font-size:30px}
+.foot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
+.foot-name{margin:0 0 4px;font-weight:700}
+.foot ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+@media(max-width:700px){.foot-grid{grid-template-columns:1fr}}
+.foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--paper)}
+.foot a:hover{color:var(--peri)}
+.foot a:focus-visible{outline-color:var(--peri)}
+</style>
+<footer class="foot">
+<div class="wrap foot-grid">
+<div id="prototyp">
+<h2>Prototyp</h2>
+<ul>
+<li><a href="https://www.figma.com/design/TbXA6ifPRUYIdHhz5pTOSd">Klickbarer Prototyp (Figma)</a></li>
+<li><a href="https://poster-hobby-swap.lovable.app">Interaktiver Prototyp (Lovable)</a></li>
+</ul>
+</div>
+<div id="kontakt">
+<h2>Kontakt</h2>
+<p class="foot-name">Nele Reinhart</p>
+<ul>
+<li><a href="https://www.linkedin.com/in/nlrnhrt">LinkedIn: linkedin.com/in/nlrnhrt</a></li>
+<li><a href="mailto:nele.reinhart@gmail.com">nele.reinhart@gmail.com</a></li>
+</ul>
+</div>
+</div>
+</footer>
+</body>
+</html>
